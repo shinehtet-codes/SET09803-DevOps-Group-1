@@ -172,8 +172,11 @@ Code coverage is measured with JaCoCo and published to [Codecov](https://codecov
 GitHub Actions (`.github/workflows/main.yml`) runs on every push and pull request:
 
 1.**Unit Tests** - runs all `*UnitTest` classes without a database and uploads coverage.
+
 2.**Integration Tests** - starts MySQL in Docker, runs every test against the `world` database and uploads coverage.
+
 3.**Build and Smoke Test** - builds the JAR and Docker images and checks the application connects and exits cleanly.
+
 4.**Deploy Release** - on pushes to `master` only, publishes the JAR to [GitHub Releases](https://github.com/shinehtet-codes/SET09803-DevOps-Group-1/releases), tagged with the version in `pom.xml`.
 
 ## Bug Reporting
@@ -181,7 +184,9 @@ GitHub Actions (`.github/workflows/main.yml`) runs on every push and pull reques
 Bugs are reported through GitHub Issues using the **Bug report** template:
 
 1.Go to [Issues -> New issue](https://github.com/shinehtet-codes/SET09803-DevOps-Group-1/issues/new/choose).
+
 2.Choose **Bug report** and fill in the affected report, steps to reproduce, expected and actual results, and severity.
+
 3.The issue is labelled `bug` and `triage` automatically. The team then moves it through `confirmed` -> `in progress` -> `fixed` on the project board.
 
 ## Team
@@ -197,10 +202,10 @@ Bugs are reported through GitHub Issues using the **Bug report** template:
 
 ## Project Status
 
-**In Development**
+**Released – v0.2.0 (Code Review 2)**
 
-All 32 reporting requirements have corresponding screenshot evidence in the repository.
-
-Continuous integration is managed through GitHub Actions, with separate build status badges for the `master` and `develop` branches.
-
-Unit and integration tests run on every push, code coverage is reported through Codecov, and releases are deployed automatically to GitHub Releases from `master`.
+- All 32 reporting requirements are implemented, with screenshot evidence for each in the table above.
+- 128 automated tests (71 unit, 57 integration) run on every push and pull request in GitHub Actions.
+- Code coverage is measured with JaCoCo and reported through Codecov (see the coverage badge above).
+- Each release on `master` is built and published automatically to [GitHub Releases](https://github.com/shinehtet-codes/SET09803-DevOps-Group-1/releases).
+- Bugs and new requirements are tracked with GitHub Issues and the project Kanban board.
