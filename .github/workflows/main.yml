@@ -84,6 +84,10 @@ jobs:
           TEST_DB_URL: jdbc:mysql://127.0.0.1:33060/world?allowPublicKeyRetrieval=true&useSSL=false
           TEST_DB_USER: root
           TEST_DB_PASSWORD: example
+          # Used by App.main() in AppIntegrationTest.
+          DB_URL: jdbc:mysql://127.0.0.1:33060/world?allowPublicKeyRetrieval=true&useSSL=false
+          DB_USER: root
+          DB_PASSWORD: example
         run: mvn -B verify
 
       - name: Upload Integration Test Coverage to Codecov
@@ -94,6 +98,15 @@ jobs:
           flags: integration-tests
           fail_ci_if_error: false
           verbose: true
+
+      # Keeps the full JaCoCo HTML report downloadable from the Actions run.
+      - name: Upload JaCoCo HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-report
+          path: target/site/jacoco/
+          if-no-files-found: warn
 
       - name: Stop Docker Containers
         if: always()
