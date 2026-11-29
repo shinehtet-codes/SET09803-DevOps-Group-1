@@ -13,7 +13,26 @@ public class App {
 
     private Connection con;
 
-    private final Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner;
+
+    public App() {
+        this(new Scanner(System.in));
+    }
+
+    App(Scanner scanner) {
+        this.scanner = scanner;
+    }
+
+    /**
+     * Creates an App that uses an existing database connection.
+     * Package-private: used by integration tests to run the menu
+     * against the test database without calling connect().
+     */
+    App(Scanner scanner, Connection connection) {
+        this.scanner = scanner;
+        this.con = connection;
+    }
+
 
     private final CountryReport countries = new CountryReport();
     private final CityReport cities = new CityReport();
@@ -21,7 +40,7 @@ public class App {
     private final PopulationReport populations = new PopulationReport();
     private final LanguageReport languages = new LanguageReport();
 
-    private static final String VERSION = "v0.1-alpha-6";
+    private static final String VERSION = "v0.2.0";
 
     private static final int WIDTH = 76;
 
@@ -137,52 +156,73 @@ public class App {
                 "example"
         );
 
+        connect(url, user, password, 10, 3000);
+    }
+
+    /**
+     * Connects to the database, retrying while MySQL starts up.
+     *
+     * Package-private so tests can use a short retry count and delay.
+     *
+     * @param url          JDBC URL of the world database
+     * @param user         database user
+     * @param password     database password
+     * @param maxAttempts  number of connection attempts before giving up
+     * @param retryDelayMs wait between attempts, in milliseconds
+     * @return true if a connection was opened, otherwise false
+     */
+    boolean connect(
+            String url,
+            String user,
+            String password,
+            int maxAttempts,
+            long retryDelayMs) {
+
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-
-            for (int attempt = 1; attempt <= 10; attempt++) {
-
-                try {
-                    con = DriverManager.getConnection(
-                            url,
-                            user,
-                            password
-                    );
-
-                    printMessage(
-                            "Successfully connected to the world database."
-                    );
-
-                    return;
-
-                } catch (SQLException e) {
-
-                    System.out.println(
-                            "Connection attempt "
-                                    + attempt
-                                    + " failed: "
-                                    + e.getMessage()
-                    );
-
-                    if (attempt == 10) {
-                        break;
-                    }
-
-                    try {
-                        Thread.sleep(3000);
-                    } catch (InterruptedException e1) {
-                        Thread.currentThread().interrupt();
-                        return;
-                    }
-                }
-            }
-
         } catch (ClassNotFoundException e) {
-
             printError(
                     "MySQL JDBC driver was not found: " + e.getMessage()
             );
+            return false;
         }
+
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+
+            try {
+                con = DriverManager.getConnection(
+                        url,
+                        user,
+                        password
+                );
+
+                printMessage(
+                        "Successfully connected to the world database."
+                );
+
+                return true;
+
+            } catch (SQLException e) {
+
+                System.out.println(
+                        "Connection attempt "
+                                + attempt
+                                + " failed: "
+                                + e.getMessage()
+                );
+            }
+
+            if (attempt < maxAttempts) {
+                try {
+                    Thread.sleep(retryDelayMs);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return false;
+                }
+            }
+        }
+
+        return false;
     }
 
     public void disconnect() {
@@ -204,8 +244,12 @@ public class App {
 
     /*
      * MAIN MENU
+     *
+     * Package-private (not private) so unit tests in org.devops can drive
+     * the menu with a Scanner over test input, without a database.
      */
-    private void runMenu() {
+    void runMenu() {
+
 
         while (!inputClosed) {
 
