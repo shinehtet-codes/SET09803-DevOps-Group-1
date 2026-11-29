@@ -8,9 +8,9 @@ The project follows Scrum and DevOps practices to support collaborative developm
 
 ## Build Status, Coverage and Release
 
-[![Build Status - master](https://github.com/shinehtet-codes/SET09803-DevOps-Group-1/actions/workflows/main.yml/badge.svg?branch=master)](https://github.com/shinehtet-codes/SET09803-DevOps-Group-1/actions/workflows/main.yml?query=branch%3Amaster)
+[![Build Status - master](https://img.shields.io/github/actions/workflow/status/shinehtet-codes/SET09803-DevOps-Group-1/main.yml?branch=master&label=build%20master&logo=github)](https://github.com/shinehtet-codes/SET09803-DevOps-Group-1/actions/workflows/main.yml?query=branch%3Amaster)
 
-[![Build Status - develop](https://github.com/shinehtet-codes/SET09803-DevOps-Group-1/actions/workflows/main.yml/badge.svg?branch=develop)](https://github.com/shinehtet-codes/SET09803-DevOps-Group-1/actions/workflows/main.yml?query=branch%3Adevelop)
+[![Build Status - develop](https://img.shields.io/github/actions/workflow/status/shinehtet-codes/SET09803-DevOps-Group-1/main.yml?branch=develop&label=build%20develop&logo=github)](https://github.com/shinehtet-codes/SET09803-DevOps-Group-1/actions/workflows/main.yml?query=branch%3Adevelop)
 
 [![Code Coverage - master](https://codecov.io/gh/shinehtet-codes/SET09803-DevOps-Group-1/branch/master/graph/badge.svg)](https://codecov.io/gh/shinehtet-codes/SET09803-DevOps-Group-1)
 
