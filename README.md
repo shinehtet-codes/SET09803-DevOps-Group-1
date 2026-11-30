@@ -20,14 +20,14 @@ The project follows Scrum and DevOps practices to support collaborative developm
 
 ## Technologies
 
--Java 25
--Apache Maven
--MySQL
--Docker
--Docker Compose
--Git
--GitHub
--GitHub Actions
+- Java 25
+- Apache Maven
+- MySQL
+- Docker
+- Docker Compose
+- Git
+- GitHub
+- GitHub Actions
 
 ## Development Methodology
 
@@ -41,11 +41,11 @@ The use case diagram illustrates the interaction between the report user and the
 
 It contains 32 reporting use cases organised into five categories:
 
--Country Reports
--City Reports
--Capital City Reports
--Population Reports
--Language Reports
+- Country Reports
+- City Reports
+- Capital City Reports
+- Population Reports
+- Language Reports
 
 [View Use Case Diagram](docs/diagrams/SET09803_Group_1_Case_Diagram.drawio.svg)
 
