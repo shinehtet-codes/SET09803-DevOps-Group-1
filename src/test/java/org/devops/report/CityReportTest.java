@@ -216,4 +216,33 @@ class CityReportTest {
         assertEquals(districtSize,
                 report.getTopNCitiesByDistrict(connection, "California", 1000).size());
     }
+
+    // ----- US-29: city names shared by several countries -----
+
+    @Test
+    void cityNameSharedByTwoCountriesReturnsBothCitiesLargestFirst() {
+        ArrayList<City> rows = report.getCitiesByName(connection, "Birmingham");
+
+        assertEquals(2, rows.size());
+        assertEquals("United Kingdom", rows.get(0).getCountry());
+        assertEquals("England", rows.get(0).getDistrict());
+        assertEquals(1_013_000L, rows.get(0).getPopulation());
+        assertEquals("United States", rows.get(1).getCountry());
+        assertEquals("Alabama", rows.get(1).getDistrict());
+        assertEquals(242_820L, rows.get(1).getPopulation());
+    }
+
+    @Test
+    void uniqueCityNameReturnsOneCity() {
+        ArrayList<City> rows = report.getCitiesByName(connection, "Peking");
+
+        assertEquals(1, rows.size());
+        assertEquals("China", rows.get(0).getCountry());
+        assertEquals(7_472_000L, rows.get(0).getPopulation());
+    }
+
+    @Test
+    void unknownCityNameReturnsEmptyList() {
+        assertTrue(report.getCitiesByName(connection, "No Such City").isEmpty());
+    }
 }

@@ -72,6 +72,7 @@ class ReportSqlErrorUnitTest {
         assertTrue(cities.getTopNCitiesByRegion(broken, "Caribbean", 5).isEmpty());
         assertTrue(cities.getTopNCitiesByCountry(broken, "China", 5).isEmpty());
         assertTrue(cities.getTopNCitiesByDistrict(broken, "California", 5).isEmpty());
+        assertTrue(cities.getCitiesByName(broken, "Peking").isEmpty());
 
         assertTrue(output().contains("Simulated database failure"));
     }

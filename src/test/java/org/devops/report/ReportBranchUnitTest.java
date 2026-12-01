@@ -102,6 +102,8 @@ class ReportBranchUnitTest {
         assertTrue(cities.getTopNCitiesByCountry(open, " ", 5).isEmpty());
         assertTrue(cities.getTopNCitiesByDistrict(open, null, 5).isEmpty());
         assertTrue(cities.getTopNCitiesByDistrict(open, " ", 5).isEmpty());
+        assertTrue(cities.getCitiesByName(open, null).isEmpty());
+        assertTrue(cities.getCitiesByName(open, " ").isEmpty());
     }
 
     @Test
