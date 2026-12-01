@@ -35,10 +35,10 @@ Statuses: `Not tested`, `Pass`, `Fail`, `Blocked`.
 | US-23 | Population breakdown by country | None | Country name A–Z | Totals and city/non-city population with % | 239 countries with total, city and non-city population and %; 3 countries have city population above country population (see *Data observations*) | Pass | PopulationReportTest.us23ReturnsPopulationBreakdownForEachCountry; AppIntegrationTest |
 | US-24 | World population breakdown | None | Single row | World total and breakdown | World total 6,078,749,450; in cities 1,429,559,884 (23.52%); not in cities 4,649,189,566 (76.48%) | Pass | PopulationReportTest.us24ReturnsOneWorldPopulationSummaryMatchingReferenceSql; AppIntegrationTest |
 | US-25 | Population of a continent | Continent = Asia | Single total | Correct total | Asia: Population 3,705,025,700 | Pass | PopulationReportTest.us25ReturnsPopulationTotalForEachContinent; AppIntegrationTest |
-| US-26 | Population of a region | Region = Caribbean | Single total | Correct total | Caribbean: Population 38,140,000 | Pass | PopulationReportTest.us26ReturnsPopulationForSoutheastAsia; AppIntegrationTest |
+| US-26 | Population of a region | Region = Caribbean; unknown region `Caribean` | Single total | Correct total; unknown region shows a no-match message | Caribbean: Population 38,140,000. `Caribean`: "No matching population value was found." | Pass | PopulationReportTest.us26ReturnsPopulationForSoutheastAsia, unknownRegionReturnsNoValueInsteadOfZero; AppIntegrationTest.unknownRegionShowsNoValueMessage |
 | US-27 | Population of a country | Country = China | Single total | Correct total | China: Population 1,277,558,000 | Pass | PopulationReportTest.us27ReturnsPopulationForChina; AppIntegrationTest |
 | US-28 | Population of a district | District = California | Single total | Correct total | California: Population 16,716,706 | Pass | PopulationReportTest.us28ReturnsPopulationForCaliforniaDistrict; AppIntegrationTest |
-| US-29 | Population of a city | City = Peking | Single total | Correct total | Peking: Population 7,472,000 | Pass | PopulationReportTest.us29ReturnsPopulationForNewYorkCity; AppIntegrationTest |
+| US-29 | Population of a city | City = Peking; City = Birmingham | Every city with that name, with country and district | Correct total for each matching city | Peking, China (Peking) - Population: 7,472,000. Birmingham: 2 cities - United Kingdom (England) 1,013,000; United States (Alabama) 242,820 | Pass | CityReportTest.cityNameSharedByTwoCountriesReturnsBothCitiesLargestFirst, uniqueCityNameReturnsOneCity; AppIntegrationTest.cityNameSharedByTwoCountriesShowsBothCities |
 | US-30 | Major language speakers | None | Speakers DESC | Language, speakers, % of world population | Chinese 1,191,843,539 (19.61%); Hindi 405,633,070 (6.67%); Spanish 355,029,462 (5.84%); English 347,077,867 (5.71%); Arabic 233,839,239 (3.85%) | Pass | LanguageReportTest (5 tests); AppIntegrationTest.languageReportRunsThroughTheMenu |
 | US-31 | Top N cities in country | Country = China, N = 3 | Population DESC; max N | Top N in country | China, N=3: Shanghai (9,696,300); Peking (7,472,000); Chongqing (6,351,600) | Pass | CityReportTest.topNCountryReturnsOnlyThatCountryInOrder; AppIntegrationTest |
 | US-32 | Top N cities in district | District = California, N = 3 | Population DESC; max N | Top N in district | California, N=3: Los Angeles (3,694,820); San Diego (1,223,400); San Jose (894,943) | Pass | CityReportTest.topNDistrictReturnsOnlyThatDistrictInOrder; AppIntegrationTest |
@@ -56,5 +56,9 @@ Statuses: `Not tested`, `Pass`, `Fail`, `Blocked`.
 - Failed: 0
 - Blocked: 0
 - Not tested: 0
-- Defect issues: resource leak / missing-connection crash in the report classes — fixed in PR #97
-- Tested commit SHA: `391af57` (`develop`, after PR #102)
+- Defect issues:
+    - Resource leak / missing-connection crash in the report classes — fixed in PR #97
+    - US-26 unknown region showed population 0 — fixed in PR #112
+    - US-29 showed only one city when several share a name — fixed in PR #114
+    - Long country names ran into the next column — fixed in PR #116
+- Tested commit SHA: `75e07fc` (`develop`, after PR #116), released as `v0.2.1`
