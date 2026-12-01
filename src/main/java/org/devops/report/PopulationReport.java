@@ -89,7 +89,7 @@ public class PopulationReport
         }
 
         System.out.printf(
-                "%-30s%-18s%-18s%-12s%-20s%-12s%n",
+                "%-46s%-18s%-18s%-12s%-20s%-12s%n",
                 "Area",
                 "Total Population",
                 "City Population",
@@ -122,7 +122,7 @@ public class PopulationReport
                     );
 
             System.out.printf(
-                    "%-30s%-18d%-18d%-12s%-20d%-12s%n",
+                    "%-46s%-18d%-18d%-12s%-20d%-12s%n",
                     summary.getName(),
                     summary.getTotalPopulation(),
                     summary.getCityPopulation(),

@@ -144,4 +144,34 @@ class ReportPrintUnitTest {
         assertTrue(output().contains("Antarctica"));
         assertTrue(output().contains("N/A"));
     }
+
+    // ----- Long names must not run into the next column -----
+
+    @Test
+    void longestCountryNameIsFollowedBySpaceBeforeNextColumn() {
+        // Bug fix: names longer than the column (44 characters) ran into the continent.
+        String longName = "South Georgia and the South Sandwich Islands";
+        ArrayList<Country> countries = new ArrayList<>(List.of(
+                new Country("SGS", longName, "Antarctica", "Antarctica", 0L, "N/A")
+        ));
+
+        new CountryReport().printCountries(countries);
+
+        assertTrue(output().contains(longName + " "));
+        assertFalse(output().contains(longName + "Antarctica"));
+    }
+
+    @Test
+    void longCountryNameInPopulationReportIsFollowedBySpace() {
+        // Bug fix: names longer than 30 characters ran into the total population.
+        String longName = "Congo, The Democratic Republic of the";
+        ArrayList<PopulationSummary> summaries = new ArrayList<>(List.of(
+                new PopulationSummary(longName, 51_654_000L, 5_000_000L)
+        ));
+
+        new PopulationReport().printPopulationSummaries(summaries);
+
+        assertTrue(output().contains(longName + " "));
+        assertFalse(output().contains(longName + "51654000"));
+    }
 }
