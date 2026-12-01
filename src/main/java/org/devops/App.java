@@ -41,7 +41,7 @@ public class App {
     private final PopulationReport populations = new PopulationReport();
     private final LanguageReport languages = new LanguageReport();
 
-    private static final String VERSION = "v0.2.0";
+    private static final String VERSION = "v0.2.1";
 
     private static final int WIDTH = 76;
 

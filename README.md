@@ -202,7 +202,7 @@ Bugs are reported through GitHub Issues using the **Bug report** template:
 
 ## Project Status
 
-**Released – v0.2.0 (Code Review 2)**
+**Released – v0.2.1 (Code Review 2)**
 
 - All 32 reporting requirements are implemented, with screenshot evidence for each in the table above.
 - 128 automated tests (71 unit, 57 integration) run on every push and pull request in GitHub Actions.
