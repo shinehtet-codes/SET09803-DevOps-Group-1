@@ -231,6 +231,23 @@ class AppIntegrationTest {
     }
 
     @Test
+    void cityNameSharedByTwoCountriesShowsBothCities() {
+        // Bug fix: only the first "Birmingham" (United Kingdom) used to be shown.
+        String output = runMenu("4", "9", "Birmingham", "", "0", "0");
+
+        assertTrue(output.contains("2 cities have this name:"));
+        assertTrue(output.contains("Birmingham, United Kingdom (England) - " + population(1_013_000L)));
+        assertTrue(output.contains("Birmingham, United States (Alabama) - " + population(242_820L)));
+    }
+
+    @Test
+    void unknownCityShowsNoValueMessage() {
+        String output = runMenu("4", "9", "No Such City", "", "0", "0");
+
+        assertTrue(output.contains("No matching population value was found."));
+    }
+
+    @Test
     void unknownContinentShowsNoValueMessage() {
         String output = runMenu("4", "5", "Atlantis", "", "0", "0");
 

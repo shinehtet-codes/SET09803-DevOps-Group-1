@@ -72,6 +72,7 @@ class ReportGuardUnitTest {
         assertTrue(cities.getTopNCitiesByRegion(null, "Caribbean", 5).isEmpty());
         assertTrue(cities.getTopNCitiesByCountry(null, "China", 5).isEmpty());
         assertTrue(cities.getTopNCitiesByDistrict(null, "California", 5).isEmpty());
+        assertTrue(cities.getCitiesByName(null, "Peking").isEmpty());
     }
 
     @Test
