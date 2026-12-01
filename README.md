@@ -205,7 +205,7 @@ Bugs are reported through GitHub Issues using the **Bug report** template:
 **Released – v0.2.1 (Code Review 2)**
 
 - All 32 reporting requirements are implemented, with screenshot evidence for each in the table above.
-- 128 automated tests (71 unit, 57 integration) run on every push and pull request in GitHub Actions.
+- 137 automated tests (73 unit, 64 integration) run on every push and pull request in GitHub Actions.
 - Code coverage is measured with JaCoCo and reported through Codecov (see the coverage badge above).
 - Each release on `master` is built and published automatically to [GitHub Releases](https://github.com/shinehtet-codes/SET09803-DevOps-Group-1/releases).
 - Bugs and new requirements are tracked with GitHub Issues and the project Kanban board.
