@@ -89,7 +89,7 @@ public class PopulationReport
         }
 
         System.out.printf(
-                "%-30s%-18s%-18s%-12s%-20s%-12s%n",
+                "%-46s%-18s%-18s%-12s%-20s%-12s%n",
                 "Area",
                 "Total Population",
                 "City Population",
@@ -122,7 +122,7 @@ public class PopulationReport
                     );
 
             System.out.printf(
-                    "%-30s%-18d%-18d%-12s%-20d%-12s%n",
+                    "%-46s%-18d%-18d%-12s%-20d%-12s%n",
                     summary.getName(),
                     summary.getTotalPopulation(),
                     summary.getCityPopulation(),
@@ -266,17 +266,22 @@ public class PopulationReport
 
     /**
      * US-26-region-population
+     * Returns the total population of a region.
+     * Returns null when no region matches (for example a misspelt name),
+     * so the menu can say "No matching population value was found"
+     * instead of showing a population of 0.
      */
-    public long getRegionPopulation(Connection con, String region)
+    public Long getRegionPopulation(Connection con, String region)
     {
         if (con == null || region == null || region.isBlank())
         {
             System.out.println("Valid connection and region required.");
-            return 0L;
+            return null;
         }
 
+        // SUM() returns NULL when no country has this region.
         String sql =
-                "SELECT COALESCE(SUM(Population), 0) AS TotalPopulation " +
+                "SELECT SUM(Population) AS TotalPopulation " +
                         "FROM country WHERE Region = ?";
 
         try (PreparedStatement stmt = con.prepareStatement(sql))
@@ -286,7 +291,8 @@ public class PopulationReport
             {
                 if (rs.next())
                 {
-                    return rs.getLong("TotalPopulation");
+                    long total = rs.getLong("TotalPopulation");
+                    return rs.wasNull() ? null : total;
                 }
             }
         }
@@ -294,7 +300,7 @@ public class PopulationReport
         {
             System.out.println("US-26 failed: " + e.getMessage());
         }
-        return 0L;
+        return null;
     }
 
     /**

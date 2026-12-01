@@ -133,7 +133,7 @@ public class CountryReport
         }
 
         System.out.printf(
-                "%-5s%-40s%-20s%-30s%-15s%-30s%n",
+                "%-5s%-46s%-20s%-30s%-15s%-30s%n",
                 "Code",
                 "Name",
                 "Continent",
@@ -150,7 +150,7 @@ public class CountryReport
             }
 
             System.out.printf(
-                    "%-5s%-40s%-20s%-30s%-15d%-30s%n",
+                    "%-5s%-46s%-20s%-30s%-15d%-30s%n",
                     country.getCode(),
                     country.getName(),
                     country.getContinent(),

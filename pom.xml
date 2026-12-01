@@ -8,7 +8,7 @@
 
     <groupId>org.devops</groupId>
     <artifactId>SET09803-DevOps-Group-1</artifactId>
-    <version>0.2.0</version>
+    <version>0.2.1</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
