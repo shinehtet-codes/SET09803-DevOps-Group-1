@@ -222,6 +222,15 @@ class AppIntegrationTest {
     }
 
     @Test
+    void unknownRegionShowsNoValueMessage() {
+        // Bug fix: a misspelt region used to show "Population: 0".
+        String output = runMenu("4", "6", "Caribean", "", "0", "0");
+
+        assertTrue(output.contains("No matching population value was found."));
+        assertFalse(output.contains(population(0L)));
+    }
+
+    @Test
     void unknownContinentShowsNoValueMessage() {
         String output = runMenu("4", "5", "Atlantis", "", "0", "0");
 

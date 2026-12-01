@@ -176,14 +176,8 @@ class PopulationReportTest {
 
     @Test
     void singleValueMethodsHandleNullAndBlankInputs() {
-        assertEquals(
-                0L,
-                populationReport.getRegionPopulation(null, "Southeast Asia")
-        );
-        assertEquals(
-                0L,
-                populationReport.getRegionPopulation(connection, " ")
-        );
+        assertNull(populationReport.getRegionPopulation(null, "Southeast Asia"));
+        assertNull(populationReport.getRegionPopulation(connection, " "));
 
         assertNull(populationReport.getCountryPopulation(null, "China"));
         assertNull(populationReport.getCountryPopulation(connection, ""));
@@ -241,5 +235,11 @@ class PopulationReportTest {
                             + currentName
             );
         }
+    }
+
+    @Test
+    void unknownRegionReturnsNoValueInsteadOfZero() {
+        // Bug fix: a misspelt region used to return a population of 0.
+        assertNull(populationReport.getRegionPopulation(connection, "Caribean"));
     }
 }

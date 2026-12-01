@@ -116,8 +116,8 @@ class ReportBranchUnitTest {
 
     @Test
     void populationValueReportsRejectNullOrBlankFilter() {
-        assertEquals(0L, populations.getRegionPopulation(open, null));
-        assertEquals(0L, populations.getRegionPopulation(open, " "));
+        assertNull(populations.getRegionPopulation(open, null));
+        assertNull(populations.getRegionPopulation(open, " "));
         assertNull(populations.getCountryPopulation(open, null));
         assertNull(populations.getCountryPopulation(open, " "));
         assertNull(populations.getDistrictPopulation(open, null));
@@ -177,7 +177,7 @@ class ReportBranchUnitTest {
     void singleValueReportsReturnNoValueWhenNothingMatches() {
         Connection noRows = FakeResultConnection.empty();
 
-        assertEquals(0L, populations.getRegionPopulation(noRows, "Nowhere"));
+        assertNull(populations.getRegionPopulation(noRows, "Nowhere"));
         assertNull(populations.getCountryPopulation(noRows, "Nowhere"));
         assertNull(populations.getDistrictPopulation(noRows, "Nowhere"));
         assertNull(populations.getCityPopulation(noRows, "Nowhere"));

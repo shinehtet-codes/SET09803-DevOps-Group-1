@@ -99,7 +99,7 @@ class ReportSqlErrorUnitTest {
 
     @Test
     void populationSingleValueReportsReturnNoValueOnSqlError() {
-        assertEquals(0L, populations.getRegionPopulation(broken, "Caribbean"));
+        assertNull(populations.getRegionPopulation(broken, "Caribbean"));
         assertNull(populations.getCountryPopulation(broken, "China"));
         assertNull(populations.getDistrictPopulation(broken, "California"));
         assertNull(populations.getCityPopulation(broken, "Peking"));
