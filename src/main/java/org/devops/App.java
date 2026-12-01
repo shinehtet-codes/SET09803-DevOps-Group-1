@@ -2,6 +2,7 @@ package org.devops;
 
 import org.devops.report.*;
 import org.devops.model.PopulationSummary;
+import org.devops.model.City;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -921,9 +922,31 @@ public class App {
 
                 System.out.println("\n  City: " + selected);
 
-                printPopulation(
-                        populations.getCityPopulation(con, selected)
-                );
+                // City names are not unique, so show every matching city.
+                ArrayList<City> matches =
+                        cities.getCitiesByName(con, selected);
+
+                if (matches.isEmpty()) {
+                    printPopulation(null);
+                    break;
+                }
+
+                if (matches.size() > 1) {
+                    System.out.println(
+                            "\n  " + matches.size()
+                                    + " cities have this name:"
+                    );
+                }
+
+                for (City city : matches) {
+                    System.out.printf(
+                            "%n  %s, %s (%s) - Population: %,d%n",
+                            city.getName(),
+                            city.getCountry(),
+                            city.getDistrict(),
+                            city.getPopulation()
+                    );
+                }
                 break;
             }
 
